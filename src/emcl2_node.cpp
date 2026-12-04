@@ -419,10 +419,12 @@ int main(int argc, char ** argv)
 {
 	rclcpp::init(argc, argv);
 	auto node = std::make_shared<emcl2::EMcl2Node>();
+	rclcpp::executors::SingleThreadedExecutor executor;
+	executor.add_node(node);
 	rclcpp::Rate loop_rate(node->getOdomFreq());
 	while (rclcpp::ok()) {
 		node->loop();
-		rclcpp::spin_some(node);
+		executor.spin_some();
 		loop_rate.sleep();
 	}
 	rclcpp::shutdown();
